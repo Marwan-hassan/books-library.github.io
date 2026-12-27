@@ -1,0 +1,93 @@
+/* =========================================================
+   قالب جاهز لإضافة كتاب جديد (أيقونة واحدة تضم النسخة المجانية والمدفوعة)
+   انسخ هذا القالب بدءاً من الفاصلة , والصقه قبل القوس ] الأخير
+   في ملف js/books-data.js ثم عدّل النصوص والروابط.
+   ========================================================= */
+
+  ,
+  {
+    id: "new-book-id",         // اسم إنجليزي فريد بدون مسافات
+    coverTheme: "cover-teal",  // cover-navy | cover-teal | cover-indigo | cover-slate
+    languages: ["ar", "en"],
+    author: null,              // يأخذ اسمك ورقمك وبريدك تلقائياً من js/config.js
+    ar: {
+      title: "عنوان السلسلة أو الكتاب بالعربية",
+      subtitle: "النسخة المجانية التعريفية + النسخة المدفوعة الشاملة",
+      category: "المجال",
+      level: "مبتدئ إلى متقدم",
+      shortDesc: "وصف مختصر يظهر على أيقونة الكتاب في الصفحة الرئيسية.",
+      fullDesc: "وصف شامل يظهر داخل صفحة الكتاب.",
+      freeEdition: {
+        title: "عنوان النسخة المجانية",
+        subtitle: "نسخة مجانية للتعريف",
+        priceText: "مجاني",
+        pages: "30 صفحة",
+        format: "PDF",
+        desc: "وصف النسخة المجانية.",
+        files: {
+          ar: "books/ar/new-book-free-ar.pdf",
+          en: "books/en/new-book-free-en.pdf"
+        },
+        highlights: ["الميزة 1", "الميزة 2"],
+        chapters: [{ title: "الفصل الأول", topics: ["المحور الأول", "المحور الثاني"] }],
+        previewTitle: "مقتطف من النسخة المجانية",
+        previewParagraphs: ["فقرة المقتطف هنا."]
+      },
+      paidEdition: {
+        title: "عنوان النسخة المدفوعة الشاملة",
+        subtitle: "المرجع الكامل والمفصّل",
+        priceText: "$10",
+        pages: "120 صفحة",
+        format: "PDF عالي الدقة",
+        desc: "وصف النسخة المدفوعة.",
+        links: {
+          ar: "https://example.com/pay/new-book-ar",
+          en: "https://example.com/pay/new-book-en"
+        },
+        highlights: ["الميزة 1", "الميزة 2"],
+        chapters: [{ title: "الفصل الأول", topics: ["المحور الأول", "المحور الثاني"] }],
+        previewTitle: "مقتطف من النسخة المدفوعة",
+        previewParagraphs: ["فقرة المقتطف هنا."]
+      }
+    },
+    en: {
+      title: "Book Series Title in English",
+      subtitle: "Free Starter Edition + Paid Complete Edition",
+      category: "Category",
+      level: "Beginner to Advanced",
+      shortDesc: "Short description shown on the main library card.",
+      fullDesc: "Full description shown on the book page.",
+      freeEdition: {
+        title: "Free Edition Title",
+        subtitle: "Free Starter Guide",
+        priceText: "Free",
+        pages: "30 Pages",
+        format: "PDF",
+        desc: "Free edition summary.",
+        files: {
+          ar: "books/ar/new-book-free-ar.pdf",
+          en: "books/en/new-book-free-en.pdf"
+        },
+        highlights: ["Highlight 1", "Highlight 2"],
+        chapters: [{ title: "Chapter 1", topics: ["Topic 1", "Topic 2"] }],
+        previewTitle: "Free Edition Excerpt",
+        previewParagraphs: ["Sample paragraph here."]
+      },
+      paidEdition: {
+        title: "Paid Complete Edition Title",
+        subtitle: "Complete Reference Guide",
+        priceText: "$10",
+        pages: "120 Pages",
+        format: "High-Res PDF",
+        desc: "Paid edition summary.",
+        links: {
+          ar: "https://example.com/pay/new-book-ar",
+          en: "https://example.com/pay/new-book-en"
+        },
+        highlights: ["Highlight 1", "Highlight 2"],
+        chapters: [{ title: "Chapter 1", topics: ["Topic 1", "Topic 2"] }],
+        previewTitle: "Paid Edition Excerpt",
+        previewParagraphs: ["Sample paragraph here."]
+      }
+    }
+  }
