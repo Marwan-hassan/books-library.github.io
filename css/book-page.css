@@ -1,0 +1,412 @@
+/* =========================================================
+   css/book-page.css — صفحة الكتاب الواحدة: النسخة المجانية + المدفوعة
+   ========================================================= */
+
+.breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 20px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.breadcrumb-sep {
+  color: #94a3b8;
+}
+
+.breadcrumb-current {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* رأس صفحة الكتاب */
+.detail-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 26px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 26px;
+}
+
+.detail-cover {
+  border-radius: 12px;
+  min-height: 310px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.detail-cover .cover-title {
+  font-size: 1.38rem;
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.detail-info h1 {
+  margin: 6px 0 6px;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.detail-subtitle {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.detail-summary {
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.spec-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.spec-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.spec-item strong {
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+/* بطاقتا النسخة المجانية والنسخة المدفوعة جنباً إلى جنب */
+.editions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 26px;
+}
+
+.edition-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.edition-card.is-free {
+  border-top: 5px solid var(--teal);
+}
+
+.edition-card.is-paid {
+  border-top: 5px solid var(--amber);
+}
+
+.edition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.edition-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.edition-card.is-free .edition-price {
+  color: var(--teal);
+}
+
+.edition-card h2 {
+  margin: 6px 0 4px;
+  font-size: 1.22rem;
+  color: var(--navy);
+}
+
+.edition-sub {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.edition-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.edition-meta span {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px 9px;
+}
+
+.edition-desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.edition-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* تبويبات الفهرس للنسختين + بطاقة المؤلف */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.panel-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.18rem;
+  color: var(--navy);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.toc-tab-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toc-tab-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.chapter-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.chapter-item:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-item summary {
+  list-style: none;
+  padding: 12px 14px;
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.chapter-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-item summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.chapter-item[open] summary::after {
+  content: "−";
+}
+
+.chapter-topics {
+  margin: 0;
+  padding-block: 12px 14px;
+  padding-inline-start: 28px;
+  padding-inline-end: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chapter-topics li {
+  margin-bottom: 5px;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-inline-start: 22px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.check-list li::before {
+  content: "✔";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+/* بطاقة المؤلف داخل صفحة الكتاب */
+.author-book-box {
+  border-top: 4px solid var(--blue);
+}
+
+.author-book-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.author-mini-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.author-book-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+.author-book-header small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.author-contact-list {
+  list-style: none;
+  margin: 12px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.author-contact-list li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.author-contact-list span {
+  color: var(--muted);
+}
+
+.author-contact-list a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.related-section {
+  margin-top: 38px;
+}
+
+@media (max-width: 860px) {
+  .detail-hero,
+  .editions-grid,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .detail-cover {
+    min-height: 220px;
+  }
+}

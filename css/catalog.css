@@ -1,0 +1,332 @@
+/* =========================================================
+   css/catalog.css — القسم الترحيبي، البحث، بطاقة الكتاب، وقسم المؤلف
+   ========================================================= */
+
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #ffffff;
+  padding: 40px 0 36px;
+  margin-bottom: 24px;
+}
+
+.hero-inner {
+  max-width: 780px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  color: #d6eaf8;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  line-height: 1.35;
+}
+
+.hero p {
+  margin: 0 auto 20px;
+  color: #dbeafe;
+  font-size: 0.98rem;
+  max-width: 650px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 7px 15px;
+  font-size: 0.85rem;
+}
+
+.stat-pill strong {
+  color: #ffffff;
+  margin-inline-end: 4px;
+}
+
+/* شريط البحث */
+.controls-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 320px;
+}
+
+.search-icon {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding-block: 12px;
+  padding-inline-start: 42px;
+  padding-inline-end: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--blue);
+}
+
+.results-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* شبكة بطاقات الكتب */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 22px;
+}
+
+.book-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #b8d0e8;
+}
+
+.book-cover {
+  position: relative;
+  padding: 22px 20px;
+  min-height: 195px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-inline-start: 8px solid rgba(0, 0, 0, 0.22);
+}
+
+.cover-navy { background: linear-gradient(145deg, #0f2942, #1d6fa5); }
+.cover-teal { background: linear-gradient(145deg, #0e4d42, #16a085); }
+.cover-indigo { background: linear-gradient(145deg, #1e2952, #3b5998); }
+.cover-slate { background: linear-gradient(145deg, #2c3e50, #4a6572); }
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+.cover-title {
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.cover-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.book-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.book-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+/* خانة المؤلف */
+.book-author-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--navy);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.book-author-row span {
+  color: var(--muted);
+}
+
+.book-desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.book-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.editions-summary {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.editions-summary .free-tag {
+  color: var(--teal);
+}
+
+.open-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* قسم عن المؤلف */
+.about-section {
+  margin-top: 34px;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.about-body h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.about-body p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.contact-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.contact-pill strong {
+  color: var(--muted);
+}
+
+.contact-pill a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contact-strip,
+  .about-actions {
+    justify-content: center;
+  }
+}
