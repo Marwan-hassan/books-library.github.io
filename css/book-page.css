@@ -1,5 +1,5 @@
 /* =========================================================
-   css/book-page.css — صفحة الكتاب الواحدة: النسخة المجانية + المدفوعة
+   css/book-page.css — صفحة الكتاب: الغلاف، النسخة المجانية والمدفوعة، والفهرس
    ========================================================= */
 
 .breadcrumb-bar {
@@ -46,22 +46,25 @@
   border-radius: var(--radius);
   padding: 26px;
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 26px;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
   align-items: center;
   box-shadow: var(--shadow-sm);
   margin-bottom: 26px;
 }
 
-.detail-cover {
-  border-radius: 12px;
-  min-height: 310px;
-  padding: 24px 20px;
-  box-shadow: var(--shadow-md);
+.detail-cover-wrap {
+  display: flex;
+  justify-content: center;
 }
 
-.detail-cover .cover-title {
-  font-size: 1.38rem;
+.detail-front-cover {
+  width: 225px;
+  aspect-ratio: 420 / 580;
+  object-fit: cover;
+  border-radius: 8px 12px 12px 8px;
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.28);
+  display: block;
 }
 
 .detail-badges {
@@ -92,7 +95,7 @@
 
 .specs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
 }
 
@@ -114,7 +117,7 @@
   color: var(--navy);
 }
 
-/* بطاقتا النسخة المجانية والنسخة المدفوعة جنباً إلى جنب */
+/* بطاقتا النسخة المجانية والنسخة المدفوعة */
 .editions-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -176,7 +179,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
@@ -184,7 +187,9 @@
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 7px;
-  padding: 3px 9px;
+  padding: 4px 10px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .edition-desc {
@@ -199,10 +204,10 @@
   border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
-/* تبويبات الفهرس للنسختين + بطاقة المؤلف */
+/* الفهرس + بطاقة المؤلف */
 .detail-layout {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -251,10 +256,24 @@
   color: #ffffff;
 }
 
+.toc-part-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin: 12px 0 8px;
+}
+
+.toc-part-label:first-child {
+  margin-top: 0;
+}
+
 .chapter-item {
   border: 1px solid var(--border);
   border-radius: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   overflow: hidden;
 }
 
@@ -264,7 +283,7 @@
 
 .chapter-item summary {
   list-style: none;
-  padding: 12px 14px;
+  padding: 11px 14px;
   background: var(--bg);
   font-weight: 700;
   color: var(--navy);
@@ -273,6 +292,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  font-size: 0.93rem;
 }
 
 .chapter-item summary::-webkit-details-marker {
@@ -292,15 +312,15 @@
 
 .chapter-topics {
   margin: 0;
-  padding-block: 12px 14px;
+  padding-block: 10px 12px;
   padding-inline-start: 28px;
   padding-inline-end: 14px;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .chapter-topics li {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .check-list {
@@ -400,13 +420,41 @@
   margin-top: 38px;
 }
 
+/* أزرار اختيار لغة التحميل داخل النافذة المنبثقة */
+.dl-choices {
+  display: grid;
+  gap: 12px;
+}
+
+.dl-choice-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--navy);
+  font-weight: 700;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dl-choice-card:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.dl-choice-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 @media (max-width: 860px) {
   .detail-hero,
   .editions-grid,
   .detail-layout {
     grid-template-columns: 1fr;
-  }
-  .detail-cover {
-    min-height: 220px;
   }
 }

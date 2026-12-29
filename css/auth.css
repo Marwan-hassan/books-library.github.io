@@ -1,1 +1,184 @@
+/* =========================================================
+   css/auth.css — قسم التسجيل، نوافذ تسجيل الدخول وإنشاء الحساب
+   ========================================================= */
 
+.register-section {
+  margin-top: 44px;
+}
+
+.register-card {
+  background: var(--surface);
+  border: 1.5px solid #c5daf0;
+  border-inline-start: 6px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.register-info h2 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+
+.register-info p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.register-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modal-sm {
+  width: min(460px, 100%);
+}
+
+.auth-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.social-auth-stack {
+  display: grid;
+  gap: 9px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.form-field input {
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.94rem;
+  outline: none;
+}
+
+.form-field input:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 1.35rem !important;
+  font-weight: 800;
+  letter-spacing: 8px;
+}
+
+.form-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.form-status.error {
+  color: #b91c1c;
+}
+
+.form-status.info {
+  color: var(--blue);
+}
+
+.form-status.success {
+  color: var(--teal);
+}
+
+.auth-switch-footer {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.auth-switch-link {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 4px;
+  text-decoration: underline;
+}
+
+.demo-hint {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.account-big-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--blue-soft);
+}
+
+.account-big-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-provider-badge {
+  font-size: 0.78rem;
+  background: var(--teal-soft);
+  color: var(--teal);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
