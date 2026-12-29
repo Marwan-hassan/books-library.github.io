@@ -55,7 +55,6 @@ window.UI_TEXT = {
     regTitle: "سجّل بحسابك لتحصل على إشعارات الكتب والتحديثات الجديدة",
     regDesc: "سجّل الدخول بحساب جوجل الأساسي بضغطة واحدة، أو أنشئ حساباً مجانياً عبر بريدك الإلكتروني.",
     continueGoogle: "المتابعة مع جوجل",
-    continueApple: "المتابعة مع أبل",
     orEmail: "أو عبر البريد الإلكتروني",
     loginEyebrow: "للمسجّلين مسبقاً",
     loginTitle: "تسجيل الدخول إلى حسابك",
@@ -90,7 +89,6 @@ window.UI_TEXT = {
     accountCreatedToast: "تم إنشاء حسابك وتأكيده بنجاح!",
     loggedOutToast: "تم تسجيل الخروج.",
     providerGoogle: "مسجّل بحساب Google",
-    providerApple: "مسجّل بحساب Apple",
     providerEmail: "مسجّل بالبريد الإلكتروني",
     mailSubjectPrefix: "استفسار من موقع مكتبة الشرح المفصّل",
     waBuyTemplate: "السلام عليكم، أود شراء الكتاب: «{TITLE}» بمبلغ {PRICE}."
@@ -147,7 +145,6 @@ window.UI_TEXT = {
     regTitle: "Sign in to get notified about new books & free updates",
     regDesc: "Continue with your Google account in one click, or create a free account with your email.",
     continueGoogle: "Continue with Google",
-    continueApple: "Continue with Apple",
     orEmail: "or with email",
     loginEyebrow: "Returning Readers",
     loginTitle: "Sign In to Your Account",
@@ -177,14 +174,13 @@ window.UI_TEXT = {
     errWrongCode: "Invalid verification code. Please try again.",
     codeSentMsg: "Verification code sent to your email.",
     demoCodeMsg: "Local preview mode (before connecting Firebase/EmailJS): your test code is",
-    demoGoogleHint: "Local preview mode: add your free Firebase config in js/config.js to enable real Google/Apple sign-in with your live Google profile photo.",
+    demoGoogleHint: "Local preview mode: add your free Firebase config in js/config.js to enable real Google sign-in with your live Google profile photo.",
     loggedInToast: "Signed in successfully!",
     accountCreatedToast: "Account verified and created!",
     loggedOutToast: "Signed out.",
     providerGoogle: "Signed in with Google",
-    providerApple: "Signed in with Apple",
     providerEmail: "Signed in with Email",
     mailSubjectPrefix: "Inquiry from Clear Tech Library",
-    waBuyTemplate: "Hello, I would like to purchase the book: "{TITLE}" for {PRICE}."
+    waBuyTemplate: 'Hello, I would like to purchase the book: "{TITLE}" for {PRICE}.'
   }
 };

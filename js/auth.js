@@ -1,12 +1,12 @@
 /* =========================================================
-   js/auth.js — نظام تسجيل الدخول وإنشاء الحساب (جوجل + أبل + إيميل مع كود تحقق)
+   js/auth.js — نظام تسجيل الدخول وإنشاء الحساب (جوجل + إيميل مع كود تحقق)
    - عند تسجيل الدخول: يظهر الاسم وصورة الحساب في الأعلى ويختفي مربع التسجيل بالكامل.
-   - عند إضافة مفاتيح firebaseConfig في js/config.js يعمل الربط الحقيقي بحساب جوجل وأبل والإيميل مباشرة.
+   - عند إضافة مفاتيح firebaseConfig في js/config.js يعمل الربط الحقيقي بحساب جوجل والإيميل مباشرة.
    ========================================================= */
 
 window.SiteAuth = (function () {
-  const SESSION_KEY = "library_active_session_v4";
-  const ACCOUNTS_KEY = "library_local_accounts_v4";
+  const SESSION_KEY = "library_active_session_v5";
+  const ACCOUNTS_KEY = "library_local_accounts_v5";
   let currentLang = "ar";
   let onToast = function () {};
   let firebaseReady = false;
@@ -19,11 +19,6 @@ window.SiteAuth = (function () {
       '<path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.3-4 7.2-9.9 7.2-17.3z"/>' +
       '<path fill="#FBBC05" d="M10.6 28.5c-.5-1.5-.8-3-.8-4.5s.3-3 .8-4.5l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.7l8-6.2z"/>' +
       '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-10l-8 6.2C6.5 42.6 14.6 48 24 48z"/>' +
-    '</svg>';
-
-  const APPLE_SVG =
-    '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-      '<path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>' +
     '</svg>';
 
   function hasFirebaseConfig() {
@@ -62,7 +57,7 @@ window.SiteAuth = (function () {
         window.firebase.auth().onAuthStateChanged(function (fbUser) {
           if (fbUser) {
             const provId = (fbUser.providerData && fbUser.providerData[0] && fbUser.providerData[0].providerId) || "password";
-            const provider = provId.indexOf("google") !== -1 ? "google" : provId.indexOf("apple") !== -1 ? "apple" : "email";
+            const provider = provId.indexOf("google") !== -1 ? "google" : "email";
             setSession({
               name: fbUser.displayName || fbUser.email.split("@")[0],
               email: fbUser.email || "",
@@ -146,7 +141,7 @@ window.SiteAuth = (function () {
     document.getElementById("openLoginBtn").textContent = t.loginBtn;
     document.getElementById("openSignupBtn").textContent = t.signupBtn;
 
-    // نصوص القسم الترحيبي للتسجيل (قبل الدخول)
+    // نصوص القسم الترحيبي للتسجيل (يظهر قبل الدخول فقط)
     document.getElementById("regEyebrow").textContent = t.regEyebrow;
     document.getElementById("regTitle").textContent = t.regTitle;
     document.getElementById("regDesc").textContent = t.regDesc;
@@ -155,7 +150,6 @@ window.SiteAuth = (function () {
     document.getElementById("inlineOpenLoginBtn").textContent = t.loginBtn;
 
     if (user) {
-      // إخفاء زري الدخول وإظهار الاسم + صورة الإيميل + إخفاء مربع التسجيل بالكامل
       authButtons.classList.add("hidden");
       profileChip.classList.remove("hidden");
       document.getElementById("userAvatarWrap").innerHTML = renderAvatarHtml(user);
@@ -168,19 +162,14 @@ window.SiteAuth = (function () {
     }
   }
 
-  function handleSocialLogin(providerName, statusEl) {
+  function handleGoogleLogin(statusEl) {
     const t = window.UI_TEXT[currentLang];
 
     if (hasFirebaseConfig()) {
       initFirebaseIfConfigured().then(function () {
         if (!firebaseReady) return;
-        const provider =
-          providerName === "google"
-            ? new window.firebase.auth.GoogleAuthProvider()
-            : new window.firebase.auth.OAuthProvider("apple.com");
-        if (providerName === "google") {
-          provider.setCustomParameters({ prompt: "select_account" });
-        }
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
         window.firebase.auth().signInWithPopup(provider)
           .then(function (result) {
             const u = result.user;
@@ -188,14 +177,14 @@ window.SiteAuth = (function () {
               name: u.displayName || u.email.split("@")[0],
               email: u.email || "",
               photoURL: u.photoURL || "",
-              provider: providerName
+              provider: "google"
             });
             closeModal();
             onToast(t.loggedInToast);
           })
           .catch(function (err) {
             if (statusEl) {
-              statusEl.textContent = (err && err.message) || "Auth error";
+              statusEl.textContent = (err && err.message) || "Google Sign-In error";
               statusEl.className = "form-status error";
             }
           });
@@ -203,62 +192,57 @@ window.SiteAuth = (function () {
       return;
     }
 
-    // وضع المعاينة المحلي قبل إدخال مفاتيح Firebase
     if (window.SITE_CONFIG.allowLocalPreviewAuth) {
-      openLocalProviderStep(providerName);
+      openLocalGoogleStep();
     } else if (statusEl) {
       statusEl.textContent = t.demoGoogleHint;
       statusEl.className = "form-status info";
     }
   }
 
-  function openLocalProviderStep(providerName) {
+  function openLocalGoogleStep() {
     const t = window.UI_TEXT[currentLang];
     const modal = document.getElementById("authModal");
     const body = document.getElementById("authModalBody");
-    const isGoogle = providerName === "google";
 
-    document.getElementById("authModalEyebrow").textContent = isGoogle ? t.continueGoogle : t.continueApple;
-    document.getElementById("authModalTitle").textContent = isGoogle ? t.continueGoogle : t.continueApple;
+    document.getElementById("authModalEyebrow").textContent = t.continueGoogle;
+    document.getElementById("authModalTitle").textContent = t.continueGoogle;
 
     body.innerHTML =
       '<div class="auth-stack">' +
         '<div class="demo-hint">' + t.demoGoogleHint + '</div>' +
-        '<form class="auth-stack" id="localSocialForm" novalidate>' +
+        '<form class="auth-stack" id="localGoogleForm" novalidate>' +
           '<div class="form-field">' +
-            '<label for="lsName">' + t.nameLabel + '</label>' +
-            '<input type="text" id="lsName" placeholder="' + t.namePlaceholder + '" required />' +
+            '<label for="lgName">' + t.nameLabel + '</label>' +
+            '<input type="text" id="lgName" placeholder="' + t.namePlaceholder + '" required />' +
           '</div>' +
           '<div class="form-field">' +
-            '<label for="lsEmail">' + t.emailFieldLabel + '</label>' +
-            '<input type="email" id="lsEmail" dir="ltr" placeholder="name@gmail.com" required />' +
+            '<label for="lgEmail">' + t.emailFieldLabel + '</label>' +
+            '<input type="email" id="lgEmail" dir="ltr" placeholder="name@gmail.com" required />' +
           '</div>' +
-          '<span class="form-status" id="lsStatus"></span>' +
-          '<button type="submit" class="btn ' + (isGoogle ? 'btn-primary' : 'btn-apple') + ' btn-full">' +
-            (isGoogle ? t.continueGoogle : t.continueApple) +
-          '</button>' +
+          '<span class="form-status" id="lgStatus"></span>' +
+          '<button type="submit" class="btn btn-primary btn-full">' + t.continueGoogle + '</button>' +
         '</form>' +
       '</div>';
 
-    document.getElementById("localSocialForm").addEventListener("submit", function (e) {
+    document.getElementById("localGoogleForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("lsName").value.trim();
-      const email = document.getElementById("lsEmail").value.trim();
-      const st = document.getElementById("lsStatus");
+      const name = document.getElementById("lgName").value.trim();
+      const email = document.getElementById("lgEmail").value.trim();
+      const st = document.getElementById("lgStatus");
       if (!name) { st.textContent = t.errFillAll; st.className = "form-status error"; return; }
       if (!isValidEmail(email)) { st.textContent = t.errInvalidEmail; st.className = "form-status error"; return; }
-      // إنشاء صورة SVG دائرية نظيفة للمعاينة المحلية (وعند ربط Firebase تُجلب صورة جوجل الحقيقية تلقائياً)
       const initial = getInitial(name, email);
       const svgAvatar =
         "data:image/svg+xml;utf8," +
         encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">' +
-            '<rect width="96" height="96" rx="48" fill="' + (isGoogle ? "#1d6fa5" : "#111827") + '"/>' +
+            '<rect width="96" height="96" rx="48" fill="#1d6fa5"/>' +
             '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial" font-size="42" font-weight="700">' + initial + '</text>' +
           '</svg>'
         );
-      saveLocalAccount({ name: name, email: email, password: "", provider: providerName, photoURL: svgAvatar });
-      setSession({ name: name, email: email, photoURL: svgAvatar, provider: providerName });
+      saveLocalAccount({ name: name, email: email, password: "", provider: "google", photoURL: svgAvatar });
+      setSession({ name: name, email: email, photoURL: svgAvatar, provider: "google" });
       closeModal();
       onToast(t.loggedInToast);
     });
@@ -298,7 +282,6 @@ window.SiteAuth = (function () {
       '<div class="auth-stack">' +
         '<div class="social-auth-stack">' +
           '<button type="button" class="btn btn-google btn-full" id="mLoginGoogle">' + GOOGLE_SVG + ' ' + t.continueGoogle + '</button>' +
-          '<button type="button" class="btn btn-apple btn-full" id="mLoginApple">' + APPLE_SVG + ' ' + t.continueApple + '</button>' +
         '</div>' +
         '<div class="auth-divider">' + t.orEmail + '</div>' +
         '<form class="auth-stack" id="loginForm" novalidate>' +
@@ -319,8 +302,7 @@ window.SiteAuth = (function () {
       '</div>';
 
     const st = document.getElementById("loginStatus");
-    document.getElementById("mLoginGoogle").addEventListener("click", function () { handleSocialLogin("google", st); });
-    document.getElementById("mLoginApple").addEventListener("click", function () { handleSocialLogin("apple", st); });
+    document.getElementById("mLoginGoogle").addEventListener("click", function () { handleGoogleLogin(st); });
     document.getElementById("switchToSignup").addEventListener("click", openSignupModal);
 
     document.getElementById("loginForm").addEventListener("submit", function (e) {
@@ -377,7 +359,6 @@ window.SiteAuth = (function () {
       '<div class="auth-stack">' +
         '<div class="social-auth-stack">' +
           '<button type="button" class="btn btn-google btn-full" id="mSignupGoogle">' + GOOGLE_SVG + ' ' + t.continueGoogle + '</button>' +
-          '<button type="button" class="btn btn-apple btn-full" id="mSignupApple">' + APPLE_SVG + ' ' + t.continueApple + '</button>' +
         '</div>' +
         '<div class="auth-divider">' + t.orEmail + '</div>' +
         '<form class="auth-stack" id="signupStep1Form" novalidate>' +
@@ -402,8 +383,7 @@ window.SiteAuth = (function () {
       '</div>';
 
     const st = document.getElementById("suStatus");
-    document.getElementById("mSignupGoogle").addEventListener("click", function () { handleSocialLogin("google", st); });
-    document.getElementById("mSignupApple").addEventListener("click", function () { handleSocialLogin("apple", st); });
+    document.getElementById("mSignupGoogle").addEventListener("click", function () { handleGoogleLogin(st); });
     document.getElementById("switchToLogin").addEventListener("click", openLoginModal);
 
     document.getElementById("signupStep1Form").addEventListener("submit", function (e) {
@@ -503,8 +483,7 @@ window.SiteAuth = (function () {
     const modal = document.getElementById("authModal");
     const body = document.getElementById("authModalBody");
 
-    const provText =
-      user.provider === "google" ? t.providerGoogle : user.provider === "apple" ? t.providerApple : t.providerEmail;
+    const provText = user.provider === "google" ? t.providerGoogle : t.providerEmail;
 
     document.getElementById("authModalEyebrow").textContent = t.accountEyebrow;
     document.getElementById("authModalTitle").textContent = t.accountTitle;
@@ -542,7 +521,7 @@ window.SiteAuth = (function () {
     document.getElementById("openSignupBtn").addEventListener("click", openSignupModal);
     document.getElementById("userProfileChip").addEventListener("click", openAccountModal);
 
-    document.getElementById("inlineGoogleBtn").addEventListener("click", function () { handleSocialLogin("google"); });
+    document.getElementById("inlineGoogleBtn").addEventListener("click", function () { handleGoogleLogin(); });
     document.getElementById("inlineOpenSignupBtn").addEventListener("click", openSignupModal);
     document.getElementById("inlineOpenLoginBtn").addEventListener("click", openLoginModal);
 

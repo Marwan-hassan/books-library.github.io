@@ -7,10 +7,10 @@ window.SITE_CONFIG = {
   copyrightYear: "2026",
 
   /* ---------------------------------------------------------
-     إعدادات تسجيل الدخول الحقيقي (جوجل + أبل + البريد) عبر Firebase Authentication
+     إعدادات تسجيل الدخول الحقيقي (جوجل + البريد الإلكتروني) عبر Firebase Authentication
      لتفعيل تسجيل الدخول الحقيقي بحساب جوجل (الاسم + الصورة الحقيقية) على GitHub Pages:
      1) أنشئ مشروعاً مجانياً على console.firebase.google.com
-     2) فعّل Authentication -> Sign-in method -> Google و Email/Password (و Apple إذا لديك حساب مطور Apple)
+     2) فعّل Authentication -> Sign-in method -> Google و Email/Password
      3) أضف نطاق GitHub Pages في Authorized domains
      4) الصق مفاتيح web app هنا (راجع ملف SETUP_AUTH.txt)
      --------------------------------------------------------- */
