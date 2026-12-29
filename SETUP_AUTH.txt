@@ -1,0 +1,20 @@
+دليل تفعيل تسجيل الدخول الحقيقي (جوجل + كود التحقق بالإيميل) على GitHub Pages
+===========================================================================
+
+1) تفعيل تسجيل الدخول بحساب جوجل الأساسي (مجاني بالكامل عبر Firebase Authentication):
+   - ادخل إلى https://console.firebase.google.com وأنشئ مشروعاً جديداً (أو استخدم مشروعاً لديك).
+   - من القائمة الجانبية اختر Authentication -> Get started -> تبويب Sign-in method:
+     * فعّل Google (واحفظ).
+     * فعّل Email/Password (واحفظ).
+   - من تبويب Settings داخل Authentication -> Authorized domains:
+     * أضف نطاق موقعك: marwan-hassan.github.io
+   - من Project Settings (أيقونة الترس) -> Your apps -> أضف تطبيق ويب (</>) وانسخ القيم الأربع:
+     apiKey, authDomain, projectId, appId
+   - الصقها داخل firebaseConfig في ملف js/config.js واحفظ وارفع التعديل على GitHub.
+   - فور ذلك: سيسجل الزائر دخوله بحساب جوجل الحقيقي وتظهر صورته الشخصية واسمه الحقيقيان في أعلى الموقع!
+
+2) تفعيل إرسال كود تحقق حقيقي (6 أرقام) إلى الإيميل عند "إنشاء حساب مجاناً" (مجاني عبر EmailJS):
+   - أنشئ حساباً مجانياً على https://www.emailjs.com (يمنح 200 رسالة شهرياً مجاناً).
+   - اربط حساب Gmail الخاص بك (Email Services) وأنشئ قالباً يحتوي على المتغيرات:
+     {{to_name}} و {{to_email}} و {{otp_code}}
+   - الصق serviceId و templateId و publicKey داخل emailJsOtp في ملف js/config.js.
