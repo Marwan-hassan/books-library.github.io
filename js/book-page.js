@@ -1,14 +1,22 @@
 /* =========================================================
-   js/book-page.js — صفحة الكتاب: تعرض النسخة المجانية والمدفوعة معاً
+   js/book-page.js — صفحة الكتاب الموحّدة (للكتاب الحالي وجميع الكتب القادمة)
    ========================================================= */
 
 window.BookPageView = (function () {
-  function buildWhatsappUrl(whatsappNumber, bookTitle, lang) {
+  function buildWhatsappPurchaseUrl(whatsappNumber, bookTitle, priceText, t) {
+    const num = (whatsappNumber || "").replace(/[^0-9]/g, "");
+    const msg = t.waBuyTemplate
+      .replace("{TITLE}", bookTitle)
+      .replace("{PRICE}", priceText);
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+  }
+
+  function buildWhatsappContactUrl(whatsappNumber, bookTitle, lang) {
     const num = (whatsappNumber || "").replace(/[^0-9]/g, "");
     const text =
       lang === "en"
-        ? "Hello, I would like to inquire about the book: " + bookTitle
-        : "مرحباً، أرغب بالاستفسار عن كتاب: " + bookTitle;
+        ? "Hello, I have a question about the book: " + bookTitle
+        : "مرحباً، لدي استفسار بخصوص كتاب: " + bookTitle;
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
   }
 
@@ -21,12 +29,12 @@ window.BookPageView = (function () {
     );
   }
 
-  function renderChaptersList(chapters) {
+  function renderChaptersList(chapters, openFirst) {
     return (chapters || [])
       .map(function (ch, idx) {
         const topicsHtml = (ch.topics || []).map(function (item) { return "<li>" + item + "</li>"; }).join("");
         return (
-          '<details class="chapter-item"' + (idx === 0 ? " open" : "") + '>' +
+          '<details class="chapter-item"' + (openFirst && idx === 0 ? " open" : "") + '>' +
             '<summary>' + ch.title + '</summary>' +
             '<ul class="chapter-topics">' + topicsHtml + '</ul>' +
           '</details>'
@@ -35,7 +43,19 @@ window.BookPageView = (function () {
       .join("");
   }
 
-  function render(book, allBooks, lang, t, onOpenBook, onOpenPreview, onCopyEmail) {
+  function renderPaidTocHtml(freeEd, paidEd, t) {
+    if (paidEd.includeFreeChapters !== false && freeEd && freeEd.chapters && freeEd.chapters.length) {
+      return (
+        '<div class="toc-part-label">' + t.partFoundation + '</div>' +
+        renderChaptersList(freeEd.chapters, true) +
+        '<div class="toc-part-label">' + t.partAdvanced + '</div>' +
+        renderChaptersList(paidEd.chapters, false)
+      );
+    }
+    return renderChaptersList(paidEd.chapters, true);
+  }
+
+  function render(book, allBooks, lang, t, onOpenBook, onOpenPreview, onOpenDownload) {
     const data = book[lang] || book.ar;
     const freeEd = data.freeEdition;
     const paidEd = data.paidEdition;
@@ -50,7 +70,8 @@ window.BookPageView = (function () {
     breadcrumbEl.textContent = data.title;
     relatedHeading.textContent = t.relatedTitle;
 
-    const waUrl = buildWhatsappUrl(author.whatsappNumber, data.title, lang);
+    const waBuyUrl = buildWhatsappPurchaseUrl(author.whatsappNumber, paidEd.title, paidEd.priceText, t);
+    const waContactUrl = buildWhatsappContactUrl(author.whatsappNumber, data.title, lang);
     const gmailUrl = buildGmailComposeUrl(author.email, t.mailSubjectPrefix + " - " + data.title);
     const telClean = (author.phoneDisplay || "").replace(/[^0-9+]/g, "");
 
@@ -59,24 +80,12 @@ window.BookPageView = (function () {
 
     contentEl.innerHTML =
       '<div class="detail-hero">' +
-        '<div class="book-cover detail-cover ' + (book.coverTheme || "cover-navy") + '">' +
-          '<div class="cover-top">' +
-            '<span>' + data.category + '</span>' +
-            '<span>' + t.langBadgeBoth + '</span>' +
-          '</div>' +
-          '<div>' +
-            '<h2 class="cover-title">' + data.title + '</h2>' +
-            '<p class="cover-sub">' + data.subtitle + '</p>' +
-          '</div>' +
-          '<div class="cover-top">' +
-            '<span>' + author.name + '</span>' +
-            '<span>' + t.editionsBadge + '</span>' +
-          '</div>' +
+        '<div class="detail-cover-wrap">' +
+          window.CatalogView.renderCoverElement(book, data, author, lang, true) +
         '</div>' +
         '<div class="detail-info">' +
           '<div class="detail-badges">' +
             '<span class="badge badge-free">' + t.editionsBadge + '</span>' +
-            '<span class="badge badge-lang">' + t.langBadgeBoth + '</span>' +
           '</div>' +
           '<h1>' + data.title + '</h1>' +
           '<p class="detail-subtitle">' + data.subtitle + '</p>' +
@@ -84,13 +93,12 @@ window.BookPageView = (function () {
           '<div class="specs-grid">' +
             '<div class="spec-item"><span>' + t.specAuthor + '</span><strong>' + author.name + '</strong></div>' +
             '<div class="spec-item"><span>' + t.specCategory + '</span><strong>' + data.category + '</strong></div>' +
-            '<div class="spec-item"><span>' + t.specLanguages + '</span><strong>' + t.langBadgeBoth + '</strong></div>' +
             '<div class="spec-item"><span>' + t.specLevel + '</span><strong>' + data.level + '</strong></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
 
-      /* بطاقتا النسخة المجانية والنسخة المدفوعة */
+      /* بطاقتا النسخة المجانية والنسخة المدفوعة — بدون تكرار اللغات أو صيغة الملفات */
       '<div class="editions-grid">' +
         '<article class="edition-card is-free">' +
           '<div class="edition-header">' +
@@ -101,15 +109,12 @@ window.BookPageView = (function () {
           '<p class="edition-sub">' + freeEd.subtitle + '</p>' +
           '<div class="edition-meta">' +
             '<span>' + freeEd.pages + '</span>' +
-            '<span>' + freeEd.format + '</span>' +
-            '<span>' + t.langBadgeBoth + '</span>' +
           '</div>' +
           '<p class="edition-desc">' + freeEd.desc + '</p>' +
           '<ul class="check-list">' + freeHighlights + '</ul>' +
           '<div class="edition-actions">' +
-            '<a class="btn btn-free btn-sm" href="' + freeEd.files.ar + '" download>' + t.downloadAr + '</a>' +
-            '<a class="btn btn-navy btn-sm" href="' + freeEd.files.en + '" download>' + t.downloadEn + '</a>' +
-            '<button type="button" class="btn btn-outline btn-sm" id="previewFreeBtn">' + t.previewBtn + '</button>' +
+            '<button type="button" class="btn btn-free" id="openDownloadBtn">' + t.downloadBtn + '</button>' +
+            '<button type="button" class="btn btn-outline" id="previewFreeBtn">' + t.previewBtn + '</button>' +
           '</div>' +
         '</article>' +
 
@@ -122,21 +127,17 @@ window.BookPageView = (function () {
           '<p class="edition-sub">' + paidEd.subtitle + '</p>' +
           '<div class="edition-meta">' +
             '<span>' + paidEd.pages + '</span>' +
-            '<span>' + paidEd.format + '</span>' +
-            '<span>' + t.langBadgeBoth + '</span>' +
           '</div>' +
           '<p class="edition-desc">' + paidEd.desc + '</p>' +
           '<ul class="check-list">' + paidHighlights + '</ul>' +
           '<div class="edition-actions">' +
-            '<a class="btn btn-primary btn-sm" href="' + paidEd.links.ar + '" target="_blank" rel="noopener">' + t.buyAr + ' (' + paidEd.priceText + ')</a>' +
-            '<a class="btn btn-navy btn-sm" href="' + paidEd.links.en + '" target="_blank" rel="noopener">' + t.buyEn + ' (' + paidEd.priceText + ')</a>' +
-            '<a class="btn btn-whatsapp btn-sm" href="' + waUrl + '" target="_blank" rel="noopener">' + t.orderWhatsapp + '</a>' +
-            '<button type="button" class="btn btn-outline btn-sm" id="previewPaidBtn">' + t.previewBtn + '</button>' +
+            '<a class="btn btn-whatsapp" href="' + waBuyUrl + '" target="_blank" rel="noopener">' + t.orderWhatsappBtn + '</a>' +
+            '<button type="button" class="btn btn-outline" id="previewPaidBtn">' + t.previewBtn + '</button>' +
           '</div>' +
         '</article>' +
       '</div>' +
 
-      /* الفهرس التفاعلي + بطاقة المؤلف والتواصل */
+      /* الفهرس التفاعلي (مع فصول المجاني داخل المدفوع) + بطاقة المؤلف بدون زر نسخ */
       '<div class="detail-layout">' +
         '<div class="panel-card">' +
           '<h2>' + t.chaptersTitle + '</h2>' +
@@ -144,8 +145,8 @@ window.BookPageView = (function () {
             '<button type="button" class="toc-tab-btn active" data-toc="free">' + t.tabFreeToc + '</button>' +
             '<button type="button" class="toc-tab-btn" data-toc="paid">' + t.tabPaidToc + '</button>' +
           '</div>' +
-          '<div id="tocFreePanel">' + renderChaptersList(freeEd.chapters) + '</div>' +
-          '<div id="tocPaidPanel" class="hidden">' + renderChaptersList(paidEd.chapters) + '</div>' +
+          '<div id="tocFreePanel">' + renderChaptersList(freeEd.chapters, true) + '</div>' +
+          '<div id="tocPaidPanel" class="hidden">' + renderPaidTocHtml(freeEd, paidEd, t) + '</div>' +
         '</div>' +
 
         '<div class="panel-card author-book-box">' +
@@ -165,20 +166,17 @@ window.BookPageView = (function () {
             '</li>' +
             '<li>' +
               '<span>' + t.emailLabel + '</span>' +
-              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                '<a class="ltr-inline" href="' + gmailUrl + '" target="_blank" rel="noopener">' + author.email + '</a>' +
-                '<button type="button" class="copy-email-btn" data-copy-email="' + author.email + '">' + t.copyEmail + '</button>' +
-              '</div>' +
+              '<a class="ltr-inline" href="' + gmailUrl + '" target="_blank" rel="noopener">' + author.email + '</a>' +
             '</li>' +
           '</ul>' +
           '<div class="detail-actions">' +
-            '<a class="btn btn-whatsapp btn-sm" href="' + waUrl + '" target="_blank" rel="noopener">' + t.whatsappBtn + '</a>' +
+            '<a class="btn btn-whatsapp btn-sm" href="' + waContactUrl + '" target="_blank" rel="noopener">' + t.whatsappBtn + '</a>' +
             '<a class="btn btn-outline btn-sm" href="' + gmailUrl + '" target="_blank" rel="noopener">' + t.emailBtn + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';
 
-    // تبديل تبويب الفهرس (مجاني / مدفوع)
+    // تبديل تبويب الفهرس
     const tocTabs = contentEl.querySelectorAll(".toc-tab-btn");
     const freePanel = document.getElementById("tocFreePanel");
     const paidPanel = document.getElementById("tocPaidPanel");
@@ -191,15 +189,20 @@ window.BookPageView = (function () {
       });
     });
 
+    // زر "تحميل" الواحد — يفتح نافذة اختيار العربية أو الإنجليزية
+    document.getElementById("openDownloadBtn").addEventListener("click", function () {
+      onOpenDownload(freeEd);
+    });
+
     // أزرار المعاينة
     document.getElementById("previewFreeBtn").addEventListener("click", function () {
       onOpenPreview({
         title: freeEd.title,
         previewTitle: freeEd.previewTitle,
         previewParagraphs: freeEd.previewParagraphs,
-        actionLabel: lang === "en" ? t.downloadEn : t.downloadAr,
-        actionUrl: freeEd.files[lang] || freeEd.files.ar,
-        isFree: true
+        actionType: "download",
+        freeEd: freeEd,
+        actionLabel: t.downloadBtn
       });
     });
 
@@ -208,20 +211,13 @@ window.BookPageView = (function () {
         title: paidEd.title,
         previewTitle: paidEd.previewTitle,
         previewParagraphs: paidEd.previewParagraphs,
-        actionLabel: (lang === "en" ? t.buyEn : t.buyAr) + " (" + paidEd.priceText + ")",
-        actionUrl: paidEd.links[lang] || paidEd.links.ar,
-        isFree: false
+        actionType: "whatsapp",
+        actionUrl: waBuyUrl,
+        actionLabel: t.orderWhatsappBtn
       });
     });
 
-    // زر نسخ البريد الإلكتروني
-    contentEl.querySelectorAll("[data-copy-email]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        onCopyEmail(btn.getAttribute("data-copy-email"));
-      });
-    });
-
-    // الكتب الأخرى المقترحة (تظهر تلقائياً عند إضافة كتب إضافية)
+    // الكتب الأخرى المقترحة
     const others = allBooks.filter(function (b) { return b.id !== book.id; }).slice(0, 3);
     relatedGrid.innerHTML = "";
     if (!others.length) {
@@ -238,6 +234,7 @@ window.BookPageView = (function () {
 
   return {
     buildGmailComposeUrl: buildGmailComposeUrl,
+    buildWhatsappPurchaseUrl: buildWhatsappPurchaseUrl,
     render: render
   };
 })();

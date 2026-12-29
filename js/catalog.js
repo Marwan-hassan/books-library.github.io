@@ -1,5 +1,5 @@
 /* =========================================================
-   js/catalog.js — عرض بطاقة واحدة لكل كتاب + إحصاءات المكتبة
+   js/catalog.js — عرض بطاقة واحدة بغلاف أمامي حقيقي لكل كتاب
    ========================================================= */
 
 window.CatalogView = (function () {
@@ -17,6 +17,23 @@ window.CatalogView = (function () {
     };
   }
 
+  function renderCoverElement(book, data, author, lang, isDetail) {
+    const imgSrc = book.coverImage && (book.coverImage[lang] || book.coverImage.ar || book.coverImage.en);
+    if (imgSrc) {
+      const cls = isDetail ? "detail-front-cover" : "book-front-cover";
+      return '<img class="' + cls + '" src="' + imgSrc + '" alt="' + data.title + '" loading="lazy" />';
+    }
+    return (
+      '<div class="book-fallback-cover">' +
+        '<div>' +
+          '<span class="fb-cat">' + data.category + '</span>' +
+          '<h3 class="fb-title">' + data.title + '</h3>' +
+        '</div>' +
+        '<div class="fb-author">' + author.name + '</div>' +
+      '</div>'
+    );
+  }
+
   function createBookCard(book, lang, t, onOpenBook) {
     const data = book[lang] || book.ar;
     const author = resolveAuthor(book, lang);
@@ -30,21 +47,16 @@ window.CatalogView = (function () {
     card.setAttribute("aria-label", data.title);
 
     card.innerHTML =
-      '<div class="book-cover ' + (book.coverTheme || "cover-navy") + '">' +
-        '<div class="cover-top">' +
-          '<span>' + data.category + '</span>' +
-          '<span>' + t.langBadgeBoth + '</span>' +
-        '</div>' +
-        '<div>' +
-          '<h3 class="cover-title">' + data.title + '</h3>' +
-          '<p class="cover-sub">' + data.subtitle + '</p>' +
-        '</div>' +
+      '<div class="book-cover-stage">' +
+        renderCoverElement(book, data, author, lang, false) +
       '</div>' +
       '<div class="book-card-body">' +
         '<div class="book-badges-row">' +
           '<span class="badge badge-free">' + t.editionsBadge + '</span>' +
           '<span class="badge badge-lang">' + data.level + '</span>' +
         '</div>' +
+        '<h3 class="book-card-title">' + data.title + '</h3>' +
+        '<p class="book-card-sub">' + data.subtitle + '</p>' +
         '<div class="book-author-row">' +
           '<span>' + t.authorLabel + '</span>' +
           '<strong>' + author.name + '</strong>' +
@@ -76,7 +88,7 @@ window.CatalogView = (function () {
     container.innerHTML =
       '<div class="stat-pill"><strong>' + books.length + '</strong> ' + t.statBooks + '</div>' +
       '<div class="stat-pill">' + t.statEditions + '</div>' +
-      '<div class="stat-pill">' + t.statBilingual + '</div>';
+      '<div class="stat-pill">' + t.statPractical + '</div>';
   }
 
   function renderGrid(books, lang, t, gridEl, countEl, emptyEl, onOpenBook) {
@@ -98,6 +110,7 @@ window.CatalogView = (function () {
 
   return {
     resolveAuthor: resolveAuthor,
+    renderCoverElement: renderCoverElement,
     createBookCard: createBookCard,
     renderStats: renderStats,
     renderGrid: renderGrid
