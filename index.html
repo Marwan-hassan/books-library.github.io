@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="مكتبة الشرح المفصّل — كتب إلكترونية عملية ومفصّلة باللغتين العربية والإنجليزية (نسخ مجانية ومدفوعة)." />
+  <meta name="description" content="مكتبة الشرح المفصّل — أدلة وكتب رقمية عملية تبدأ معك من الصفر حتى الإتقان." />
   <title>مكتبة الشرح المفصّل</title>
 
-  <!-- ملفات التنسيق المقسّمة لكل عنصر بدون أي مكتبات خارجية لسرعة فورية -->
+  <!-- ملفات التنسيق المقسّمة لكل عنصر بدون مكتبات خارجية لسرعة فورية -->
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/catalog.css" />
@@ -23,18 +23,29 @@
         <span class="brand-mark" id="brandMark" aria-hidden="true">م</span>
         <span class="brand-text">
           <strong id="siteName">مكتبة الشرح المفصّل</strong>
-          <small id="siteTagline">كتب عربية وإنجليزية عملية من الصفر</small>
+          <small id="siteTagline">أدلة تقنية عملية من الصفر إلى الإتقان</small>
         </span>
       </a>
 
+      <!-- تمت إزالة رابط التسجيل بالبريد من القائمة -->
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#home" class="nav-link active" id="navHomeBtn">المكتبة</a>
-        <a href="#register" class="nav-link" id="navRegisterBtn">التسجيل بالبريد</a>
         <a href="#about" class="nav-link" id="navAboutBtn">عن المؤلف</a>
       </nav>
 
       <div class="nav-tools">
-        <button type="button" class="auth-nav-btn" id="authNavBtn">تسجيل بالإيميل</button>
+        <!-- زرا الدخول وإنشاء الحساب قبل تسجيل الدخول -->
+        <div class="auth-buttons" id="authButtons">
+          <button type="button" class="auth-login-btn" id="openLoginBtn">تسجيل الدخول</button>
+          <button type="button" class="auth-signup-btn" id="openSignupBtn">إنشاء حساب مجاناً</button>
+        </div>
+
+        <!-- بطاقة المستخدم (الاسم + صورة حساب جوجل) بعد تسجيل الدخول -->
+        <button type="button" class="user-profile-chip hidden" id="userProfileChip" aria-label="Account">
+          <span class="user-avatar-wrap" id="userAvatarWrap"></span>
+          <span class="user-chip-name" id="userChipName"></span>
+        </button>
+
         <button type="button" class="lang-switch" id="langSwitchBtn" aria-label="Switch Language">English</button>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -49,17 +60,17 @@
     <!-- ===== القائمة الرئيسية (المكتبة) ===== -->
     <section id="catalogView" class="view">
 
-      <!-- القسم الترحيبي -->
+      <!-- القسم الترحيبي المحدّث -->
       <div class="hero">
         <div class="container hero-inner">
-          <span class="hero-badge" id="heroBadge">كتب مفصّلة باللغتين العربية والإنجليزية</span>
-          <h1 id="heroTitle">تعلّم الحاسوب والتقنية بأسلوب مفصّل وواضح</h1>
+          <span class="hero-badge" id="heroBadge"></span>
+          <h1 id="heroTitle"></h1>
           <p id="heroSubtitle"></p>
           <div class="hero-stats" id="heroStats"></div>
         </div>
       </div>
 
-      <!-- شريط البحث النظيف (بدون قوائم منسدلة) -->
+      <!-- شريط البحث النظيف -->
       <div class="container controls-wrap">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -71,7 +82,7 @@
         <div class="results-pill" id="resultsCount"></div>
       </div>
 
-      <!-- شبكة الكتب (أيقونة واحدة لكل كتاب وتضم النسخة المجانية والمدفوعة بالداخل) -->
+      <!-- شبكة الكتب (غلاف أمامي حقيقي لكل كتاب) -->
       <div class="container">
         <div class="books-grid" id="booksGrid"></div>
 
@@ -81,40 +92,19 @@
         </div>
       </div>
 
-      <!-- قسم التسجيل بالبريد الإلكتروني -->
+      <!-- مربع التسجيل السريع — يختفي بالكامل فور تسجيل الدخول -->
       <section class="register-section" id="register">
         <div class="container">
-          <div class="register-card" id="registerCard">
+          <div class="register-card">
             <div class="register-info">
-              <span class="section-eyebrow" id="regEyebrow">التسجيل بالبريد الإلكتروني</span>
-              <h2 id="regTitle">سجّل بريدك الإلكتروني في المكتبة</h2>
+              <span class="section-eyebrow" id="regEyebrow"></span>
+              <h2 id="regTitle"></h2>
               <p id="regDesc"></p>
             </div>
-
-            <form class="register-form" id="inlineRegisterForm" novalidate>
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="regNameInput" id="regNameLabel">الاسم الكامل</label>
-                  <input type="text" id="regNameInput" required autocomplete="name" />
-                </div>
-                <div class="form-field">
-                  <label for="regEmailInput" id="regEmailLabel">البريد الإلكتروني</label>
-                  <input type="email" id="regEmailInput" required autocomplete="email" dir="ltr" />
-                </div>
-              </div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary" id="regSubmitBtn">تسجيل الآن</button>
-                <span class="form-status" id="inlineRegStatus" role="status" aria-live="polite"></span>
-              </div>
-            </form>
-
-            <!-- حالة المسجّل حالياً -->
-            <div class="registered-state hidden" id="inlineRegisteredBox">
-              <div class="registered-text">
-                <strong id="registeredWelcome"></strong>
-                <span id="registeredEmailDisplay" class="ltr-inline"></span>
-              </div>
-              <button type="button" class="btn btn-outline" id="inlineLogoutBtn">تسجيل الخروج</button>
+            <div class="register-cta-row">
+              <button type="button" class="btn btn-google" id="inlineGoogleBtn"></button>
+              <button type="button" class="btn btn-primary" id="inlineOpenSignupBtn"></button>
+              <button type="button" class="btn btn-outline" id="inlineOpenLoginBtn"></button>
             </div>
           </div>
         </div>
@@ -126,7 +116,7 @@
           <div class="about-card">
             <div class="about-avatar" id="authorInitials" aria-hidden="true">م</div>
             <div class="about-body">
-              <span class="section-eyebrow" id="aboutEyebrow">المؤلف والتواصل</span>
+              <span class="section-eyebrow" id="aboutEyebrow"></span>
               <h2 id="authorName"></h2>
               <p id="authorBio"></p>
               <div class="contact-strip" id="authorContactStrip"></div>
@@ -137,7 +127,7 @@
       </section>
     </section>
 
-    <!-- ===== صفحة تفاصيل الكتاب (النسخة المجانية + النسخة المدفوعة) ===== -->
+    <!-- ===== صفحة تفاصيل الكتاب ===== -->
     <section id="bookDetailView" class="view hidden" aria-live="polite">
       <div class="container">
         <div class="breadcrumb-bar">
@@ -179,7 +169,21 @@
     </div>
   </div>
 
-  <!-- نافذة التسجيل السريع بالبريد الإلكتروني -->
+  <!-- نافذة اختيار لغة التحميل عند الضغط على زر "تحميل" -->
+  <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="dlModalEyebrow"></span>
+          <h3 id="dlModalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="closeDlModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="dlModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول / إنشاء حساب مجاناً (جوجل + أبل + إيميل مع كود تحقق) -->
   <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-box modal-sm">
       <div class="modal-header">
@@ -193,7 +197,7 @@
     </div>
   </div>
 
-  <!-- إشعار منبثق خفيف (لنسخ البريد والتسجيل) -->
+  <!-- إشعار منبثق خفيف -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ملفات الجافاسكربت المقسّمة مع defer -->
