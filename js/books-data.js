@@ -1,7 +1,5 @@
 /* =========================================================
-   js/books-data.js — قاعدة بيانات الكتب (محدّثة بالصفحات الدقيقة والأغلفة الأمامية)
-   تُطبَّق كل القواعد (غلاف أمامي، زر تحميل واحد، واتساب بجملة جاهزة، دمج فصول المجاني في المدفوع)
-   تلقائياً على هذا الكتاب وعلى أي كتاب يُضاف مستقبلاً.
+   js/books-data.js — قاعدة بيانات الكتب (الإصدار الفاخر المصوّر — 12 فصلاً + 19 لوحة 3D)
    ========================================================= */
 
 window.BOOKS_DATA = [
@@ -11,270 +9,296 @@ window.BOOKS_DATA = [
       ar: "images/covers/computers-and-windows-ar.png",
       en: "images/covers/computers-and-windows-en.png"
     },
-    author: null, // يأخذ بياناتك تلقائياً من js/config.js
+    author: null,
 
     ar: {
       title: "الحاسوب ونظام ويندوز من الصفر",
-      subtitle: "الدليل التأسيسي المجاني + المرجع الشامل المدفوع",
+      subtitle: "الدليل التأسيسي المصوّر الفاخر + الموسوعة الشاملة المدفوعة (19 لوحة 3D)",
       category: "الحاسوب وويندوز",
-      level: "مبتدئ إلى متقدم",
+      level: "مبتدئ إلى محترف",
       shortDesc:
-        "كتاب واحد يجمع النسخة المجانية التعريفية بالأساسيات، والنسخة المدفوعة الشاملة التي تضم فصول الأساسيات بالإضافة إلى العتاد وويندوز والشبكات والحماية والصيانة.",
+        "كتاب واحد يجمع الإصدار المجاني التأسيسي المصوّر (7 لوحات 3D)، والإصدار المدفوع الفاخر الشامل الذي يضم 12 فصلاً و19 لوحة 3D تشمل تركيب كل قطعة وتثبيت ويندوز.",
       fullDesc:
-        "ابدأ بالنسخة المجانية لفهم دورة عمل الحاسوب والنظام الثنائي ومثلث الأداء وخطواتك الأولى في ويندوز، أو احصل مباشرة على النسخة المدفوعة الشاملة التي تجمع الفصول التأسيسية الكاملة مع الفصول المتقدمة والملاحق الجاهزة للطباعة.",
+        "ابدأ بالإصدار المجاني المصوّر الفاخر لفهم دورة عمل الحاسوب والعتاد والمنافذ والنظام الثنائي ومثلث الأداء وأساسيات ويندوز، أو اقتنِ مباشرة الإصدار الكامل الفاخر (12 فصلاً + 19 لوحة ثلاثية الأبعاد + 4 ملاحق للطباعة) الذي يعلّمك تركيب كل قطعة في الحاسوب واللابتوب، وضبط BIOS/UEFI، وتثبيت ويندوز من فلاشة USB، والشبكات، والأمن، وحل 10 أعطال يومية.",
 
       freeEdition: {
-        title: "كيف يعمل الحاسوب حقاً؟",
-        subtitle: "النسخة المجانية للتعريف (مبتدئ من الصفر)",
+        title: "كيف يعمل الحاسوب حقاً؟ (الإصدار الفاخر)",
+        subtitle: "الدليل التأسيسي المصوّر للمبتدئين من الصفر",
         priceText: "مجاني",
         pages: "21 صفحة",
-        pagesByLang: { ar: "21 صفحة", en: "22 صفحة" },
-        desc: "دليل مصوّر مبسّط يكسر رهبة المصطلحات التقنية ويشرح الأساسيات بوضوح مع 5 مخططات توضيحية وأسئلة مراجعة بعد كل فصل.",
+        pagesByLang: { ar: "21 صفحة", en: "21 صفحة" },
+        desc: "دليل عربي فاخر التصميم مدعوم بـ 7 لوحات ثلاثية الأبعاد عالية الدقة للعتاد واللوحة الأم والمنافذ والتخزين ومستكشف الملفات، مع 3 مخططات تأسيسية وتمارين محلولة بعد كل فصل.",
         files: {
           ar: "books/ar/How_Computers_Work_AR.pdf",
           en: "books/en/How_Computers_Work_EN.pdf"
         },
         highlights: [
-          "شرح مبسّط مدعوم بـ 5 مخططات توضيحية عالية الدقة.",
-          "حل نهائي للغز سرعة الإنترنت (Mbps مقابل MB/s) ومساحة الأقراص في ويندوز.",
-          "مقارنة عملية بين HDD وSSD وأشهر 5 مفاهيم خاطئة في المواصفات.",
-          "أهم 10 اختصارات يومية في ويندوز مع ملخص وأسئلة مراجعة."
+          "تصميم فاخر مع 7 لوحات 3D عالية الدقة (المكونات الداخلية، اللوحة الأم، المنافذ، المعالج والرام، التخزين، GPU/PSU، ومستكشف الملفات).",
+          "حل نهائي للغز سرعة الإنترنت (Mbps مقابل MB/s) ولغز سعة القرص في ويندوز.",
+          "مقارنة بصرية دقيقة بين HDD وSATA SSD وM.2 NVMe وأشهر 5 خدع في المواصفات.",
+          "أهم 12 اختصاراً يومياً في ويندوز + أسئلة مراجعة بإجاباتها النموذجية بعد كل فصل."
         ],
         chapters: [
           {
-            title: "الفصل الأول: رحلة المعلومة داخل الحاسوب (IPOS)",
+            title: "الفصل الأول: رحلة المعلومة داخل الحاسوب وتشريح العتاد والمنافذ",
             topics: [
-              "دورة الإدخال والمعالجة والإخراج والتخزين مع مثال عملي خطوة بخطوة.",
-              "الفرق بين العتاد والبرمجيات ونظام التشغيل وتشبيه مكتب العمل."
+              "دورة الإدخال والمعالجة والإخراج والتخزين (IPOS) مع مثال تطبيقي كامل.",
+              "لوحة المكونات الداخلية 3D، ولوحة اللوحة الأم، وتشبيه مكتب العمل، ولوحة دليل المنافذ."
             ]
           },
           {
-            title: "الفصل الثاني: لغة الحاسوب والنظام الثنائي ووحدات القياس",
+            title: "الفصل الثاني: لغة الحاسوب والنظام الثنائي والترميز ووحدات القياس",
             topics: [
-              "البت والبايت (0 و1) وكيف تُرمَّز النصوص والصور والأصوات.",
-              "وحدات القياس (KB–TB) والفرق بين Mbps وMB/s ولغز مساحة القرص."
+              "الترانزستور والبت والبايت (0 و1) وكيف تُرمَّز النصوص والصور والأصوات والفيديو.",
+              "وحدات القياس (KB–TB) والفرق بين Mbps وMB/s ولغز مساحة القرص في ويندوز."
             ]
           },
           {
-            title: "الفصل الثالث: مثلث الأداء (المعالج، الرام، التخزين)",
+            title: "الفصل الثالث: مثلث الأداء (المعالج، الرام، التخزين، وكرت الشاشة)",
             topics: [
-              "النوى والتردد وقاعدة عنق الزجاجة ولماذا يبطئ الجهاز عند امتلاء الرام.",
-              "مقارنة HDD وSSD وأشهر 5 مفاهيم خاطئة عند قراءة المواصفات."
+              "النوى والتردد وعنق الزجاجة + لوحة المعالج والرام والتبريد (DIMM مقابل SO-DIMM).",
+              "لوحة مقارنة HDD وSATA SSD وM.2 NVMe + لوحة GPU/PSU وتدفق الهواء + أشهر 5 خدع."
             ]
           },
           {
-            title: "الفصل الرابع: خطواتك الأولى الواثقة في ويندوز",
+            title: "الفصل الرابع: خطواتك الأولى الواثقة في ويندوز ومستكشف الملفات",
             topics: [
-              "سطح المكتب وشريط المهام وقائمة ابدأ ومستكشف الملفات.",
-              "امتدادات الملفات والأمان وأهم 10 اختصارات يومية."
+              "خريطة الواجهة وخيارات الطاقة الصحيحة + لوحة مستكشف الملفات وتنظيف النظام.",
+              "أمان امتدادات الملفات، أهم 12 اختصاراً يومياً، وعادات التنظيم الذهبية."
             ]
           }
         ],
-        previewTitle: "مقتطف من النسخة المجانية — تشبيه مكتب العمل",
+        previewTitle: "مقتطف من الإصدار التأسيسي الفاخر — كيف تميّز سرعة منفذ الـ USB من لونه؟",
         previewParagraphs: [
-          "تخيّل أن حاسوبك عبارة عن مكتب عمل منظّم:",
-          "• الموظف العبقري (المعالج — CPU): العقل الذي ينفّذ العمليات الحسابية والمنطقية.",
-          "• سطح المكتب (الذاكرة العشوائية — RAM): الطاولة المؤقتة التي تُوضع عليها الملفات المفتوحة الآن.",
-          "• خزانة الملفات (التخزين الدائم — SSD / HDD): الأرشيف الذي يحفظ ملفاتك وبرامجك بشكل دائم."
+          "• USB 2.0 (لسان أسود): سرعة قديمة مناسبة للفأرة ولوحة المفاتيح والطابعة فقط.",
+          "• USB 3.0 / 3.2 (لسان أزرق أو رمز SS): أسرع بعشر مرات وأكثر — استخدمه دائماً لنقل الملفات الكبيرة وفلاشة تثبيت ويندوز.",
+          "• USB-C مع رمز البرق (⚡ Thunderbolt): ينقل البيانات بسرعة فائقة، ويشحن اللابتوب، ويُخرج صورة 4K عبر كابل واحد!"
         ]
       },
 
       paidEdition: {
-        title: "المرجع الشامل للحاسوب وويندوز",
-        subtitle: "الإصدار الكامل (10 فصول شاملة + 3 ملاحق جاهزة للطباعة)",
+        title: "المرجع الشامل للحاسوب وويندوز (الإصدار الفاخر)",
+        subtitle: "الموسوعة الكاملة (12 فصلاً + 19 لوحة 3D + 4 ملاحق جاهزة للطباعة)",
         priceText: "$9",
-        pages: "39 صفحة",
-        includeFreeChapters: true, // يضمّ فصول النسخة المجانية تلقائياً داخل فهرس النسخة المدفوعة
-        desc: "المرجع التطبيقي الكامل الذي يجمع فصول الأساسيات الأربعة كاملة، مضافاً إليها 6 فصول متقدمة في تشريح العتاد ومدير المهام والشبكات والحماية وحل الأعطال مع 3 ملاحق عملية.",
+        pages: "60 صفحة",
+        includeFreeChapters: true,
+        desc: "الموسوعة التطبيقية الفاخرة التي تجمع الفصول التأسيسية الأربعة مع 8 فصول متقدمة مدعومة بـ 19 لوحة ثلاثية الأبعاد تشمل تركيب كل قطعة في الحاسوب واللابتوب، وضبط BIOS/UEFI، وتثبيت ويندوز من فلاشة USB، والشبكات، والأمن، والصيانة.",
         highlights: [
-          "يشمل جميع فصول النسخة المجانية (الفصول 1–4) + 6 فصول متقدمة (الفصول 5–10).",
-          "دليل عملي لفحص أي لابتوب جديد أو مستعمل قبل الشراء خلال 5 دقائق.",
-          "شرح تفصيلي لمدير المهام (Task Manager) وأهم 8 أوامر CMD آمنة.",
-          "3 ملاحق جاهزة للطباعة: قاموس المصطلحات، قائمة فحص الشراء، وورقة الاختصارات."
+          "يشمل جميع فصول النسخة المجانية (الفصول 1–4) + 8 فصول متقدمة ومصوّرة (الفصول 5–12).",
+          "فصل كامل مصوّر بـ 5 لوحات 3D لتركيب كل قطعة في الـ PC (المعالج، الرام، NVMe، كرت الشاشة، وكابلات الطاقة) + فصل لترقية اللابتوب بأمان.",
+          "فصل كامل لضبط BIOS/UEFI وتثبيت ويندوز النظيف من فلاشة USB عبر Rufus.",
+          "4 ملاحق جاهزة للطباعة: قاموس 40 مصطلحاً، بطاقة شراء لابتوب (14 بنداً)، قائمة فحص تجميع PC، وورقة الاختصارات والأوامر."
         ],
         chapters: [
           {
-            title: "الفصل الخامس: تشريح العتاد الداخلي بالتفصيل ودليل الشراء",
+            title: "الفصل الخامس: تشريح العتاد الداخلي ودليل الشراء الذكي",
             topics: [
-              "اللوحة الأم، أجيال وحروف المعالجات (U / P / H / HX)، والتبريد والمعجون الحراري.",
-              "بطاقة الرسوميات المدمجة مقابل المنفصلة ومقارنة HDD وSATA SSD وM.2 NVMe.",
-              "مزوّد الطاقة، تقرير صحة البطارية، ودليل فحص الشراء في 5 دقائق."
+              "أحجام اللوحات الأم (ATX/mATX/ITX)، وفك شيفرة معالجات Intel Core/Ultra وAMD Ryzen.",
+              "DDR4 مقابل DDR5، اختيار GPU وPSU 80 Plus، فحص البطارية، و4 حالات شراء واقعية."
             ]
           },
           {
-            title: "الفصل السادس: إتقان نظام ويندوز وتسريعه بحق",
+            title: "الفصل السادس: الدليل العملي المصوّر لتركيب كل قطعة في الحاسوب المكتبي",
             topics: [
-              "الإعدادات (Settings) مقابل لوحة التحكم (Control Panel) وضبط الخصوصية وUAC.",
-              "التثبيت الآمن والإزالة الكاملة، ضبط التحديثات، والتسريع بأدوات النظام الرسمية."
+              "الوقاية من الكهرباء الساكنة (ESD) + 5 لوحات 3D لتركيب المعالج والمبرد، الرام Dual Channel، وM.2 NVMe وSATA SSD.",
+              "تركيب بطاقة الرسوميات (GPU)، وتوصيل كل كابلات مزوّد الطاقة وأزرار الصندوق الأمامية."
             ]
           },
           {
-            title: "الفصل السابع: أدوات الفحص والمراقبة و8 أوامر CMD آمنة",
+            title: "الفصل السابع: تشريح وترقية وصيانة اللابتوب بأمان تام",
             topics: [
-              "شرح كل تبويب في مدير المهام ومراقب الموارد ومعلومات النظام (msinfo32).",
-              "خريطة اكتشاف عنق الزجاجة في دقيقتين + أهم 8 أوامر فحص آمنة في CMD."
+              "لوحة تشريح اللابتوب 3D + القاعدة الذهبية لفصل البطارية وتفريغ الشحنة قبل لمس أي قطعة.",
+              "خطوات ترقية رام SO-DIMM، ترقية M.2 NVMe، وتنظيف المراوح والأنابيب النحاسية بأمان."
             ]
           },
           {
-            title: "الفصل الثامن: الشبكات والإنترنت للمبتدئين",
+            title: "الفصل الثامن: إعدادات BIOS / UEFI وتثبيت ويندوز النظيف من فلاشة USB",
             topics: [
-              "المودم والراوتر وWi-Fi مقابل Ethernet وشرح IP وDNS والبوابة الافتراضية والمنافذ.",
-              "تشخيص مشاكل بطء أو انقطاع الإنترنت خطوة بخطوة بـ ipconfig وping."
+              "مفاتيح BIOS وBoot Menu لكل الشركات + لوحة UEFI لتفعيل XMP/EXPO وSecure Boot وTPM 2.0.",
+              "لوحة تثبيت ويندوز 3D: تجهيز الفلاشة عبر Rufus بنظام GPT/UEFI، التقسيم النظيف، والتعريفات."
             ]
           },
           {
-            title: "الفصل التاسع: الحماية والأمن الرقمي وقاعدة النسخ الاحتياطي 3-2-1",
+            title: "الفصل التاسع: إتقان إعدادات ويندوز، الخصوصية، وخطة التسريع بـ 10 خطوات",
             topics: [
-              "البرمجيات الخبيثة وبرامج الفدية والتصيّد الاحتيالي.",
-              "ضبط Windows Security وجدار الحماية والمصادقة الثنائية (2FA) وقاعدة 3-2-1."
+              "12 اختصاراً فورياً في Win+R، ضبط UAC والخصوصية، مدير الحزم Winget، وإدارة التحديثات.",
+              "خطة التسريع الحقيقية بـ 10 خطوات رسمية دون أي برامج وهمية."
             ]
           },
           {
-            title: "الفصل العاشر: الصيانة الدورية وحل الأعطال + 3 ملاحق جاهزة للطباعة",
+            title: "الفصل العاشر: الفحص الاحترافي، مدير المهام، و12 أمر CMD آمن",
             topics: [
-              "جدول الصيانة الوقائية وحل الشاشة الزرقاء والتجمّد والحرارة وامتلاء قرص C:.",
-              "الوضع الآمن ونقاط الاستعادة وReset PC + 3 ملاحق عملية جاهزة للطباعة."
+              "لوحة مدير المهام 3D + تشخيص 6 سيناريوهات اختناق واقعية + أدوات resmon وmsinfo32 وperfmon /rel.",
+              "شرح تفصيلي لـ 12 أمر CMD رسمي وآمن مع الناتج المتوقع لكل أمر."
+            ]
+          },
+          {
+            title: "الفصل الحادي عشر: الشبكات والإنترنت المنزلي وتشخيص الأعطال وتأمين الراوتر",
+            topics: [
+              "لوحة الشبكات 3D + مقارنة Wi-Fi 2.4/5/6 GHz مقابل Ethernet + تغيير DNS في 30 ثانية.",
+              "تشخيص 7 أعطال شبكة شائعة + 7 خطوات إلزامية لتأمين الراوتر المنزلي."
+            ]
+          },
+          {
+            title: "الفصل الثاني عشر: الأمن الرقمي، قاعدة 3–2–1، الصيانة، وحل 10 أعطال + 4 ملاحق",
+            topics: [
+              "لوحة الحماية والنسخ 3–2–1 + ضبط Windows Security و2FA وBitLocker وVirusTotal.",
+              "لوحة الصيانة والإنقاذ + حلول 10 أعطال ويندوز شائعة + Safe Mode وSystem Restore + 4 ملاحق للطباعة."
             ]
           }
         ],
-        previewTitle: "مقتطف من النسخة المدفوعة — اكتشاف مصدر البطء في دقيقتين",
+        previewTitle: "مقتطف من الإصدار الفاخر — أشهر خطأ عند تشغيل الحاسوب المكتبي لأول مرة",
         previewParagraphs: [
-          "افتح مدير المهام بالاختصار (Ctrl + Shift + Esc) وانتقل إلى تبويب الأداء (Performance):",
-          "• إذا قفز استخدام القرص (Disk) إلى 100% باستمرار، فالمشكلة غالباً قرص HDD قديم أو تحديث خلفي.",
-          "• إذا تجاوزت الذاكرة (Memory) نسبة 90% باستمرار، قلّل برامج بدء التشغيل أو فكّر في ترقية الرام."
+          "بعد إنهاء تركيب جميع القطع والضغط على زر التشغيل، قد تدور المراوح وتبقى الشاشة سوداء! قبل القلق افحص 3 نقاط فورية:",
+          "1) تأكّد أن كابل الشاشة (HDMI/DisplayPort) موصول في منافذ كرت الشاشة المنفصل السفلية لا في اللوحة الأم.",
+          "2) تأكّد أن كابل طاقة المعالج (8-Pin CPU) وكابل كرت الشاشة (PCIe) مضغوطان بالكامل.",
+          "3) افحص شرائح الرام وتأكّد من سماع «طقة» إغلاق الأقفال الجانبية بالكامل."
         ]
       }
     },
 
     en: {
       title: "Computers & Windows from Scratch",
-      subtitle: "Free Starter Guide + Complete Paid Reference",
+      subtitle: "Luxury Illustrated Starter Guide + Complete Paid Encyclopedia (19 3D Plates)",
       category: "Computers & Windows",
-      level: "Beginner to Advanced",
+      level: "Beginner to Pro",
       shortDesc:
-        "One complete book offering both the Free Starter Edition and the Complete Paid Reference—which includes all foundation chapters plus hardware, Windows, networking, security, and maintenance.",
+        "One complete book combining the Luxury Free Starter Edition (7 3D plates) and the Complete Paid Encyclopedia featuring 12 chapters and 19 3D plates including step-by-step installation of every PC & laptop part.",
       fullDesc:
-        "Start with the Free Starter Edition to grasp how computers work (IPOS, binary, CPU/RAM/SSD, and Windows basics), or go straight for the Complete Paid Reference combining all foundation chapters with 6 deep-dive mastery chapters and 3 printable appendices.",
+        "Start with the Luxury Free Starter Edition (7 high-res 3D plates covering hardware, motherboard, ports, storage, and File Explorer), or get the Complete Paid Encyclopedia (12 Chapters + 19 3D Plates + 4 Printable Appendices) teaching you to install every PC & laptop component, configure BIOS/UEFI, clean-install Windows via Rufus, harden your network & security, and fix 10 real Windows failures.",
 
       freeEdition: {
-        title: "How Computers Really Work",
-        subtitle: "Free Starter Edition (Complete Beginner)",
+        title: "How Computers Really Work (Luxury Edition)",
+        subtitle: "Luxury Illustrated Starter Guide from Scratch",
         priceText: "Free",
-        pages: "22 Pages",
-        pagesByLang: { ar: "21 Pages", en: "22 Pages" },
-        desc: "An illustrated beginner-friendly guide breaking down core concepts clearly with 5 high-res diagrams and self-check questions after every chapter.",
+        pages: "21 Pages",
+        pagesByLang: { ar: "21 Pages", en: "21 Pages" },
+        desc: "A luxury illustrated beginner's guide packed with 7 crisp 3D hardware & system plates, 3 conceptual diagrams, and solved review exercises after every chapter.",
         files: {
           ar: "books/ar/How_Computers_Work_AR.pdf",
           en: "books/en/How_Computers_Work_EN.pdf"
         },
         highlights: [
-          "Illustrated with 5 crisp, easy-to-read visual diagrams.",
-          "Clears up Mbps vs. MB/s and why Windows shows less drive capacity.",
-          "Practical HDD vs. SSD comparison plus the top 5 spec-sheet myths.",
-          "Top 10 daily Windows shortcuts with chapter summaries and review questions."
+          "Luxury design featuring 7 high-res 3D plates (Internal Hardware, Motherboard, Ports, CPU/RAM, Storage, GPU/PSU, and File Explorer).",
+          "Permanently clears up Mbps vs. MB/s and why Windows displays less drive capacity.",
+          "Visual comparison of HDD vs. SATA SSD vs. M.2 NVMe plus the top 5 spec-sheet myths.",
+          "Top 12 daily Windows shortcuts plus solved review Q&A at the end of every chapter."
         ],
         chapters: [
           {
-            title: "Chapter 1: The Journey of Information (IPOS)",
+            title: "Chapter 1: Journey of Information, Hardware &amp; External Ports",
             topics: [
-              "Input, Processing, Output, and Storage with a step-by-step example.",
-              "Hardware vs. Software vs. OS and the Office Desk analogy."
+              "The 4-stage IPOS cycle with a step-by-step real-world photo editing walkthrough.",
+              "3D Internal Hardware Overview, 3D Motherboard Map, Office Desk analogy &amp; 3D Ports Guide."
             ]
           },
           {
-            title: "Chapter 2: Binary Language & Data Units",
+            title: "Chapter 2: Binary Language, Encoding &amp; Data Measurement",
             topics: [
-              "Bits & Bytes (0 & 1) and how text, photos, and audio are encoded.",
-              "KB–TB, Mbps vs. MB/s, and why Windows shows less drive space."
+              "Transistors, Bits &amp; Bytes (0 &amp; 1) and how text, photos, audio &amp; video are encoded.",
+              "KB–TB units, Mbps vs. MB/s divide-by-8 rule, and Base-1000 vs. Base-1024 drive sizes."
             ]
           },
           {
-            title: "Chapter 3: The Performance Triangle (CPU, RAM, Storage)",
+            title: "Chapter 3: The Performance Triangle (CPU, RAM, Storage &amp; GPU)",
             topics: [
-              "Cores, GHz, bottlenecks, and why RAM fills up.",
-              "HDD vs. SSD comparison and 5 common beginner spec myths."
+              "Cores, GHz, Bottlenecks + 3D CPU/RAM/Cooling plate (DIMM vs. SO-DIMM).",
+              "3D HDD/SATA/NVMe comparison + 3D GPU/PSU/Airflow plate + Top 5 spec myths."
             ]
           },
           {
-            title: "Chapter 4: Confident First Steps in Windows",
+            title: "Chapter 4: Confident First Steps in Windows &amp; File Explorer",
             topics: [
-              "Desktop, Taskbar, Start Menu, and File Explorer organization.",
-              "File extensions, safety tips, and the top 10 daily keyboard shortcuts."
+              "Core interface &amp; Power options + 3D File Explorer &amp; Disk Cleanup plate.",
+              "Unmasking hidden file extensions for security + Top 12 daily keyboard shortcuts."
             ]
           }
         ],
-        previewTitle: "Free Edition Excerpt — The Office Desk Analogy",
+        previewTitle: "Luxury Starter Excerpt — Reading USB Port Speeds by Color",
         previewParagraphs: [
-          "Think of your computer as a neat office:",
-          "• The Worker (CPU): performs billions of calculations every second.",
-          "• The Desk Surface (RAM): holds the active files you are using right now.",
-          "• The Filing Cabinet (SSD / HDD): stores your OS, apps, and files permanently."
+          "• Black USB-A (USB 2.0): Legacy speed—ideal for mice, keyboards, and printers.",
+          "• Blue/Teal USB-A or 'SS' icon (USB 3.0 / 3.2): 10x+ faster—always use for external drives and Windows USB installers.",
+          "• USB-C with Lightning Bolt (⚡ Thunderbolt): Up to 40 Gbps data, laptop charging, and 4K displays through one cable!"
         ]
       },
 
       paidEdition: {
-        title: "The Complete Computer & Windows Reference",
-        subtitle: "Full Edition (All 10 Chapters + 3 Printable Appendices)",
+        title: "The Complete Computer &amp; Windows Reference (Luxury Edition)",
+        subtitle: "Complete Encyclopedia (12 Chapters + 19 3D Plates + 4 Printable Appendices)",
         priceText: "$9",
-        pages: "41 Pages",
+        pages: "59 Pages",
         includeFreeChapters: true,
-        desc: "Your complete all-in-one reference combining all 4 foundation chapters with 6 deep-dive chapters on hardware anatomy, Windows mastery, Task Manager, networking, security, and troubleshooting + 3 printable appendices.",
+        desc: "Your flagship illustrated technical manual combining all 4 foundation chapters with 8 deep-dive mastery chapters and 19 full-color 3D plates—covering installing every desktop & laptop part, UEFI BIOS, Rufus USB Windows setup, networking, security, and 10 failure playbooks.",
         highlights: [
-          "Includes all 4 Free Edition chapters (Ch 1–4) + 6 advanced chapters (Ch 5–10).",
-          "5-minute pre-purchase inspection guide for new or used laptops.",
-          "Complete Task Manager walkthrough + 8 safe CMD diagnostic commands.",
-          "3 printable sheets: Tech Glossary, Buying Checklist, and Shortcuts Cheat Sheet."
+          "Includes all 4 Free Edition chapters (Ch 1–4) + 8 expanded mastery chapters (Ch 5–12).",
+          "Complete PC Building chapter with 5 dedicated 3D installation plates (CPU, RAM, NVMe/SATA, GPU &amp; PSU wiring) + Safe Laptop Upgrade chapter.",
+          "Full UEFI BIOS &amp; Clean Windows USB Installation guide using Rufus (GPT/UEFI).",
+          "4 Printable Appendices: 40-Term Glossary, 14-Point Laptop Buying Sheet, 12-Point PC Build Checklist, and Master Shortcuts/CMD Cheat Sheet."
         ],
         chapters: [
           {
-            title: "Chapter 5: Hardware Anatomy Deep Dive & Buying Guide",
+            title: "Chapter 5: Hardware Anatomy Deep Dive &amp; Smart Buying Guide",
             topics: [
-              "Motherboards, CPU generations & suffixes (U/P/H/HX), cooling & thermal paste.",
-              "Integrated vs. Dedicated GPUs and HDD vs. SATA SSD vs. M.2 NVMe.",
-              "Desktop PSU, laptop battery report, and 5-minute pre-purchase inspection."
+              "Motherboard form factors (ATX/mATX/ITX) and decoding Intel Core/Ultra &amp; AMD Ryzen.",
+              "DDR4 vs. DDR5, GPU/PSU 80 Plus sizing, battery reports &amp; 4 real buyer case studies."
             ]
           },
           {
-            title: "Chapter 6: Mastering Windows Settings & Real Speedups",
+            title: "Chapter 6: Step-by-Step Illustrated Guide to Installing Every PC Part",
             topics: [
-              "Settings vs. Control Panel, UAC permissions, and top privacy controls.",
-              "Clean installs/uninstalls, smart updates, and built-in speed optimization."
+              "ESD safety + 5 3D installation plates: CPU &amp; cooler, RAM Dual Channel, M.2 NVMe &amp; SATA SSD.",
+              "GPU mounting, complete PSU cable wiring (24-Pin, 8-Pin CPU, PCIe, SATA) &amp; front panel."
             ]
           },
           {
-            title: "Chapter 7: Pro Monitoring, Diagnostics & 8 Safe CMD Commands",
+            title: "Chapter 7: Safe Laptop Disassembly, RAM/NVMe Upgrades &amp; Care",
             topics: [
-              "Every Task Manager tab, Resource Monitor, and System Information (msinfo32).",
-              "2-minute bottleneck diagnostic map + 8 safe Command Prompt commands."
+              "3D Laptop Upgrade plate + Golden Rule #1: disconnecting the battery &amp; draining capacitors.",
+              "Upgrading SO-DIMM RAM, swapping M.2 NVMe SSDs, and safe fan &amp; heatsink cleaning."
             ]
           },
           {
-            title: "Chapter 8: Networking & Internet Fundamentals",
+            title: "Chapter 8: UEFI BIOS Settings &amp; Clean Windows USB Installation",
             topics: [
-              "Modem, Router, Wi-Fi vs. Ethernet, IP, DNS, Default Gateway, and Ports.",
-              "Step-by-step internet troubleshooting using ipconfig and ping."
+              "BIOS &amp; Boot Menu keys by brand + 3D UEFI plate (XMP/EXPO, Secure Boot &amp; TPM 2.0).",
+              "3D Rufus USB install guide: GPT/UEFI flashing, clean SSD partitioning &amp; official drivers."
             ]
           },
           {
-            title: "Chapter 9: Digital Security & The 3-2-1 Backup Strategy",
+            title: "Chapter 9: Mastering Windows Settings, Privacy &amp; 10-Step Speed Plan",
             topics: [
-              "Malware, Ransomware, Phishing, and Adware defenses.",
-              "Windows Security, Firewall, 2FA, and the golden 3-2-1 backup routine."
+              "12 instant Win+R shortcuts, UAC &amp; privacy hardening, Winget &amp; smart Windows Updates.",
+              "Official 10-step Windows speed optimization plan without fake booster apps."
             ]
           },
           {
-            title: "Chapter 10: Maintenance, Troubleshooting & 3 Printable Appendices",
+            title: "Chapter 10: Pro Monitoring, Task Manager &amp; 12 Safe CMD Commands",
             topics: [
-              "Preventive schedule plus fixes for BSOD, freezes, heat, full C:, audio & Wi-Fi.",
-              "Safe Mode, System Restore, Reset this PC + 3 printable appendices."
+              "3D Task Manager plate + 6 real bottleneck scenarios + resmon, msinfo32 &amp; perfmon /rel.",
+              "12 safe, official Command Prompt commands with expected outputs and use cases."
+            ]
+          },
+          {
+            title: "Chapter 11: Home Networking, Outage Diagnostics &amp; Router Security",
+            topics: [
+              "3D Networking plate + Wi-Fi 2.4/5/6 GHz vs. Ethernet + 30-second DNS switch.",
+              "7 real internet failure fixes + 7 mandatory steps to harden your home router."
+            ]
+          },
+          {
+            title: "Chapter 12: Digital Security, 3–2–1 Backups, Maintenance &amp; 10 Fixes + 4 Appendices",
+            topics: [
+              "3D Security &amp; 3–2–1 Backup plate + Windows Security, Bitwarden, 2FA, VirusTotal &amp; BitLocker.",
+              "3D Maintenance plate + 10 Windows failure playbooks + Safe Mode/Restore + 4 printable sheets."
             ]
           }
         ],
-        previewTitle: "Paid Edition Excerpt — Find Bottlenecks in 2 Minutes",
+        previewTitle: "Luxury Edition Excerpt — The #1 First-Boot PC Building Mistake",
         previewParagraphs: [
-          "Press Ctrl + Shift + Esc to open Task Manager and select the Performance tab:",
-          "• Constant 100% Disk usage usually points to an older HDD or heavy background update.",
-          "• Memory above 90% means Windows is paging to disk — trim Startup apps or upgrade RAM."
+          "Fans spin after building your PC, yet the monitor says 'No Signal'? Check these 3 items immediately:",
+          "1) Plug HDMI/DisplayPort into your dedicated Graphics Card (lower rear)—not the upper motherboard ports.",
+          "2) Confirm both 8-Pin CPU power and PCIe GPU power cables are fully clicked in.",
+          "3) Reseat your RAM sticks firmly until the side latches snap shut."
         ]
       }
     }
